@@ -230,12 +230,6 @@ function App() {
                 order={FILENAME_ORDER}
                 stats={results.filenameStats}
               />
-              <ResultsHeatmap
-                title="폴더 계층구조"
-                labels={FOLDER_ELEMENT_LABELS}
-                order={FOLDER_ORDER}
-                stats={results.folderStats}
-              />
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <FormatBreakdown
                   title="문서유형 포맷"
@@ -253,6 +247,12 @@ function App() {
                   counts={results.filenameFormatStats.author ?? {}}
                 />
               </div>
+              <ResultsHeatmap
+                title="폴더 계층구조"
+                labels={FOLDER_ELEMENT_LABELS}
+                order={FOLDER_ORDER}
+                stats={results.folderStats}
+              />
             </>
           )}
         </section>

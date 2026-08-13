@@ -12,10 +12,6 @@ export function ResultsHeatmap({
   stats: Record<string, PositionStats>
 }) {
   const positionCount = order.length
-  const max = Math.max(
-    1,
-    ...order.flatMap((id) => stats[id]?.positions ?? []),
-  )
 
   return (
     <div className="overflow-x-auto rounded-lg border border-gray-200">
@@ -44,16 +40,7 @@ export function ResultsHeatmap({
                 </td>
                 {(row?.positions ?? []).map((count, i) => (
                   <td key={i} className="px-3 py-2 text-center text-gray-700">
-                    <span
-                      className="inline-flex h-6 w-6 items-center justify-center rounded"
-                      style={{
-                        backgroundColor:
-                          count > 0 ? `rgba(79, 70, 229, ${0.12 + 0.68 * (count / max)})` : undefined,
-                        color: count / max > 0.55 ? 'white' : undefined,
-                      }}
-                    >
-                      {count || ''}
-                    </span>
+                    {count || ''}
                   </td>
                 ))}
                 <td className="px-3 py-2 text-center font-semibold text-gray-900">
