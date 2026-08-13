@@ -1,4 +1,4 @@
-import { examplesData } from './data/examples'
+import { examplesData } from './data/examples.js'
 import type {
   AuthorFormat,
   DocTypeFormat,
@@ -8,7 +8,7 @@ import type {
   FolderElementId,
   FolderElementState,
   SerialBasis,
-} from './types'
+} from './types.js'
 
 export const examples = examplesData
 

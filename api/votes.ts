@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { DEFAULT_FILENAME_ELEMENTS, DEFAULT_FOLDER_ELEMENTS } from '../src/data'
-import { aggregatePositions } from './_lib/aggregate'
-import { getAllVotes } from './_lib/store'
+import { DEFAULT_FILENAME_ELEMENTS, DEFAULT_FOLDER_ELEMENTS } from '../src/data.js'
+import { aggregatePositions } from './_lib/aggregate.js'
+import { getAllVotes } from './_lib/store.js'
 
 export default async function handler(_req: VercelRequest, res: VercelResponse) {
   const votes = await getAllVotes()

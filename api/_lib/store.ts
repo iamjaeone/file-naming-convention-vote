@@ -1,7 +1,7 @@
 import { Redis } from '@upstash/redis'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import type { Vote } from '../../src/types'
+import type { Vote } from '../../src/types.js'
 
 const HASH_KEY = 'votes'
 

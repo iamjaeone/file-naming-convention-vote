@@ -1,4 +1,4 @@
-import type { ExamplesData } from '../types'
+import type { ExamplesData } from '../types.js'
 
 export const examplesData: ExamplesData = {
   documentTypes: {

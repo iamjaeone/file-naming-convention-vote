@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import type { Vote } from '../src/types'
-import { deleteVote, upsertVote } from './_lib/store'
+import type { Vote } from '../src/types.js'
+import { deleteVote, upsertVote } from './_lib/store.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === 'POST') {
