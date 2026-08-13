@@ -19,3 +19,7 @@ docker compose exec web npm run build
 ```
 
 `dist/index.html` 하나만 복사해서 전달하면, 더블클릭으로 바로 열립니다 (서버/네트워크 불필요).
+
+## 투표 기능
+
+`api/vote.ts`(제출/취소), `api/votes.ts`(결과 집계)는 Vercel 서버리스 함수입니다. `docker compose`로 띄우는 건 투표 API가 응답하지 않습니다.

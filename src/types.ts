@@ -64,3 +64,10 @@ export interface FolderElementState {
   id: FolderElementId
   checked: boolean
 }
+
+export interface Vote {
+  voterId: string
+  filenameElements: FilenameElementState[]
+  folderElements: FolderElementState[]
+  submittedAt: string
+}

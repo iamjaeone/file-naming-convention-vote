@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { TreeView } from './components/TreeView'
 import { GroupedChecklist } from './components/GroupedChecklist'
+import { ResultsHeatmap } from './components/ResultsHeatmap'
 import type { ChecklistItem } from './components/SortableChecklist'
 import {
   AUTHOR_FORMAT_OPTIONS,
@@ -22,6 +23,12 @@ import type {
   FolderElementState,
   SerialBasis,
 } from './types'
+import { getVoterId } from './voterId'
+import { type VoteResults, cancelVote, fetchResults, submitVote } from './voteApi'
+
+const HAS_VOTED_KEY = 'file-naming-vote:has-voted'
+const FILENAME_ORDER = DEFAULT_FILENAME_ELEMENTS.map((e) => e.id)
+const FOLDER_ORDER = DEFAULT_FOLDER_ELEMENTS.map((e) => e.id)
 
 function reorder<T extends { id: string }>(items: T[], newOrderIds: string[]): T[] {
   return newOrderIds.map((id) => items.find((i) => i.id === id)!)
@@ -39,6 +46,53 @@ function toggleChecked<T extends { id: string; checked: boolean }>(items: T[], i
 function App() {
   const [filenameElements, setFilenameElements] = useState(DEFAULT_FILENAME_ELEMENTS)
   const [folderElements, setFolderElements] = useState(DEFAULT_FOLDER_ELEMENTS)
+  const [voterId] = useState(getVoterId)
+  const [hasVoted, setHasVoted] = useState(() => localStorage.getItem(HAS_VOTED_KEY) === '1')
+  const [voting, setVoting] = useState(false)
+  const [voteError, setVoteError] = useState<string | null>(null)
+  const [results, setResults] = useState<VoteResults | null>(null)
+
+  async function loadResults() {
+    try {
+      setResults(await fetchResults())
+    } catch (err) {
+      setVoteError(err instanceof Error ? err.message : String(err))
+    }
+  }
+
+  useEffect(() => {
+    loadResults()
+  }, [])
+
+  async function handleVote() {
+    setVoting(true)
+    setVoteError(null)
+    try {
+      await submitVote(voterId, filenameElements, folderElements)
+      localStorage.setItem(HAS_VOTED_KEY, '1')
+      setHasVoted(true)
+      await loadResults()
+    } catch (err) {
+      setVoteError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setVoting(false)
+    }
+  }
+
+  async function handleCancelVote() {
+    setVoting(true)
+    setVoteError(null)
+    try {
+      await cancelVote(voterId)
+      localStorage.removeItem(HAS_VOTED_KEY)
+      setHasVoted(false)
+      await loadResults()
+    } catch (err) {
+      setVoteError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setVoting(false)
+    }
+  }
 
   function toggleFilenameElement(id: string) {
     setFilenameElements((prev) => toggleChecked(prev, id))
@@ -134,10 +188,55 @@ function App() {
         </section>
 
         <section>
-          <h2 className="mb-2 text-sm font-semibold text-gray-700">
-            결과
-          </h2>
+          <h2 className="mb-2 text-sm font-semibold text-gray-700">결과</h2>
           <TreeView root={tree} />
+        </section>
+
+        <section className="flex flex-col gap-2 border-t border-gray-200 pt-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleVote}
+              disabled={voting}
+              className="rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+            >
+              {hasVoted ? '재투표' : '이 구성으로 투표하기'}
+            </button>
+            {hasVoted && (
+              <button
+                type="button"
+                onClick={handleCancelVote}
+                disabled={voting}
+                className="rounded-full border border-gray-300 px-4 py-1.5 text-sm font-medium text-gray-600 hover:border-gray-400 disabled:opacity-50"
+              >
+                투표 취소
+              </button>
+            )}
+            {hasVoted && <span className="text-xs text-gray-400">투표하셨습니다</span>}
+          </div>
+          {voteError && <span className="text-xs text-red-500">{voteError}</span>}
+        </section>
+
+        <section className="flex flex-col gap-3">
+          <h2 className="text-sm font-semibold text-gray-700">
+            투표 결과 {results ? `(총 ${results.totalVotes}명 참여)` : ''}
+          </h2>
+          {results && (
+            <>
+              <ResultsHeatmap
+                title="파일명 구성요소"
+                labels={FILENAME_ELEMENT_LABELS}
+                order={FILENAME_ORDER}
+                stats={results.filenameStats}
+              />
+              <ResultsHeatmap
+                title="폴더 계층구조"
+                labels={FOLDER_ELEMENT_LABELS}
+                order={FOLDER_ORDER}
+                stats={results.folderStats}
+              />
+            </>
+          )}
         </section>
       </div>
     </div>

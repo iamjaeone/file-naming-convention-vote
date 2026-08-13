@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Local vote store fallback (used when no KV is configured)
+.data
+
+# Vercel CLI project link
+.vercel
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
