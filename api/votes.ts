@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { DEFAULT_FILENAME_ELEMENTS, DEFAULT_FOLDER_ELEMENTS } from '../src/data.js'
-import { aggregatePositions } from './_lib/aggregate.js'
+import { aggregateFormats, aggregatePositions } from './_lib/aggregate.js'
 import { getAllVotes } from './_lib/store.js'
 
 export default async function handler(_req: VercelRequest, res: VercelResponse) {
@@ -19,6 +19,10 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
       folderStats: aggregatePositions(
         votes.map((v) => v.folderElements),
         folderIds,
+      ),
+      filenameFormatStats: aggregateFormats(
+        votes.map((v) => v.filenameElements),
+        filenameIds,
       ),
     })
   } catch (err) {

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { TreeView } from './components/TreeView'
 import { GroupedChecklist } from './components/GroupedChecklist'
 import { ResultsHeatmap } from './components/ResultsHeatmap'
+import { FormatBreakdown } from './components/FormatBreakdown'
 import type { ChecklistItem } from './components/SortableChecklist'
 import {
   AUTHOR_FORMAT_OPTIONS,
@@ -235,6 +236,23 @@ function App() {
                 order={FOLDER_ORDER}
                 stats={results.folderStats}
               />
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <FormatBreakdown
+                  title="문서유형 포맷"
+                  options={DOC_TYPE_FORMAT_OPTIONS}
+                  counts={results.filenameFormatStats.docType ?? {}}
+                />
+                <FormatBreakdown
+                  title="일련번호 기준"
+                  options={SERIAL_BASIS_OPTIONS}
+                  counts={results.filenameFormatStats.serial ?? {}}
+                />
+                <FormatBreakdown
+                  title="작성자 정보 포맷"
+                  options={AUTHOR_FORMAT_OPTIONS}
+                  counts={results.filenameFormatStats.author ?? {}}
+                />
+              </div>
             </>
           )}
         </section>

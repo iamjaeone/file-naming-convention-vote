@@ -25,3 +25,21 @@ export function aggregatePositions<TId extends string>(
 
   return table
 }
+
+export function aggregateFormats<TId extends string>(
+  voteEntries: { id: TId; checked: boolean; format: string | null }[][],
+  elementIds: readonly TId[],
+): Record<TId, Record<string, number>> {
+  const table = {} as Record<TId, Record<string, number>>
+  for (const id of elementIds) table[id] = {}
+
+  for (const entries of voteEntries) {
+    for (const entry of entries) {
+      if (!entry.checked || !entry.format) continue
+      const counts = table[entry.id]
+      counts[entry.format] = (counts[entry.format] ?? 0) + 1
+    }
+  }
+
+  return table
+}

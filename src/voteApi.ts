@@ -9,6 +9,7 @@ export interface VoteResults {
   totalVotes: number
   filenameStats: Record<string, PositionStats>
   folderStats: Record<string, PositionStats>
+  filenameFormatStats: Record<string, Record<string, number>>
 }
 
 export async function submitVote(
