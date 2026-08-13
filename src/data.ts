@@ -1,9 +1,8 @@
-import raw from './data/examples.json'
+import { examplesData } from './data/examples'
 import type {
   AuthorFormat,
   DocTypeFormat,
   ExampleDocument,
-  ExamplesData,
   FilenameElementId,
   FilenameElementState,
   FolderElementId,
@@ -11,7 +10,7 @@ import type {
   SerialBasis,
 } from './types'
 
-export const examples = raw as ExamplesData
+export const examples = examplesData
 
 export const FILENAME_ELEMENT_LABELS: Record<FilenameElementId, string> = {
   date: '날짜',
